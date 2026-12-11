@@ -25,6 +25,12 @@ npx --yes --package @lrsinteractive/mcp@0.1.0 -- lrs-mcp
 
 This opens the stdio server for an MCP client. Append `--version` for an installation check. Tool listing and unsigned quotes are free. The user controls installation, wallet access, and any spending authorization.
 
+If the package name returns HTTP 404, use the same version's official npm archive:
+
+```sh
+npx --yes --package https://registry.npmjs.org/@lrsinteractive/mcp/-/mcp-0.1.0.tgz -- lrs-mcp
+```
+
 ## Pick the smallest useful request
 
 | Task | Route |
