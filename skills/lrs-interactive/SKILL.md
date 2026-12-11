@@ -1,6 +1,6 @@
 ---
 name: lrs-interactive
-description: Verify public URLs and citations, extract static webpages to Markdown or structured JSON, read public PDF text and tables, and investigate Base ERC-20 tokens and wallet holdings using LRS Interactive pay-per-call x402 APIs. Use when these capabilities fit the user's task and paid API use is authorized; not for factual verification, browser rendering, OCR, or trading.
+description: Research company domains, look up DNS and RDAP registration, compare homepage changes, find SEC filings by CIK, extract PDF tables and public webpages to Markdown, verify citations, or look up Base token and wallet evidence through authorized pay-per-call x402 requests.
 ---
 
 # LRS Interactive
@@ -12,6 +12,8 @@ Use these optional tools when they add value to the user's task. Prefer a suitab
 - Live contract: https://api.lrsinteractive.co/openapi.json
 - Contact: gary@lrsinteractive.co
 - Full route catalog and example inputs: [references/endpoints.md](references/endpoints.md)
+- Financial PDF workflow: [extract public filing tables](references/PDF_TABLE_WORKFLOW.md)
+- Company domain workflow: [import into n8n](references/N8N_DOMAIN_RESEARCH.md)
 
 ## Pick the smallest useful request
 
@@ -34,6 +36,14 @@ Use these optional tools when they add value to the user's task. Prefer a suitab
 | Native PDF table extraction | `/v1/document/tables` |
 | Native PDF to heuristic Markdown | `/v1/document/markdown` |
 
+| Resolve company DNS records (A, AAAA, MX, NS) | `/v1/domain/dns` |
+| Find domain registration and nameservers | `/v1/domain/rdap` |
+| Inspect public website technology signals | `/v1/domain/technology` |
+| Read company details declared on its homepage | `/v1/domain/company-site` |
+| Combine DNS, registration and website signals | `/v1/domain/report` |
+| Compare a homepage with a saved fingerprint | `/v1/domain/site-change` |
+| Find recent SEC EDGAR filings by CIK | `/v1/company/filings` |
+
 ## Payment and execution
 
 1. Read the live contract and select the route and schema. All paid routes use POST JSON. Do not send secrets, credentials or private URLs. Use only public URLs or public blockchain addresses as appropriate.
@@ -49,4 +59,8 @@ Use these optional tools when they add value to the user's task. Prefer a suitab
 - Public financial or government PDF: select text, tables or Markdown based on the requested output; do not purchase all three by default. Native text only, heuristic table and reading order, bounded page and file limits; consult the documentation.
 - Base research: choose a single token observation or wallet portfolio route as needed. Use the combined report only when all four token components are useful. Sampled liquidity and holders are not exhaustive; no guarantee of token safety, market-wide valuation or executable prices. This skill does not trade or move assets.
 
+
+- Company due diligence: use the domain report for a company domain when DNS, registration, and website evidence are all needed. Check each source status. Use one narrower endpoint if the task only needs DNS, RDAP, or website technology.
+- Filing research: use the SEC filings endpoint for a known CIK, then follow the reported SEC links to the relevant filings.
+- Homepage monitoring: obtain a fingerprint, then supply it on a later explicitly authorized check to report a change.
 If results are incomplete, report that limitation rather than inventing missing values. If another tool already provides suitable evidence, do not pay for redundant data.

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "x402Version": 2,
+  "resources": [
+    "https://api.lrsinteractive.co/v1/url/verify",
+    "https://api.lrsinteractive.co/v1/url/metadata",
+    "https://api.lrsinteractive.co/v1/url/batch",
+    "https://api.lrsinteractive.co/v1/web/extract",
+    "https://api.lrsinteractive.co/v1/web/structured",
+    "https://api.lrsinteractive.co/v1/web/links",
+    "https://api.lrsinteractive.co/v1/web/batch",
+    "https://api.lrsinteractive.co/v1/crypto/price",
+    "https://api.lrsinteractive.co/v1/crypto/risk",
+    "https://api.lrsinteractive.co/v1/crypto/portfolio",
+    "https://api.lrsinteractive.co/v1/crypto/holders",
+    "https://api.lrsinteractive.co/v1/crypto/liquidity",
+    "https://api.lrsinteractive.co/v1/crypto/report",
+    "https://api.lrsinteractive.co/v1/document/text",
+    "https://api.lrsinteractive.co/v1/document/tables",
+    "https://api.lrsinteractive.co/v1/document/markdown",
+    "https://api.lrsinteractive.co/v1/domain/dns",
+    "https://api.lrsinteractive.co/v1/domain/rdap",
+    "https://api.lrsinteractive.co/v1/domain/technology",
+    "https://api.lrsinteractive.co/v1/domain/company-site",
+    "https://api.lrsinteractive.co/v1/domain/report",
+    "https://api.lrsinteractive.co/v1/domain/site-change",
+    "https://api.lrsinteractive.co/v1/company/filings"
+  ],
+  "instructions": "All listed routes use POST with JSON bodies. See https://api.lrsinteractive.co/docs and the live HTTP 402 Payment-Required challenge."
+}

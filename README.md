@@ -33,6 +33,21 @@ curl -i -X POST https://api.lrsinteractive.co/v1/url/verify \
 
 Expect HTTP 402 and a payment challenge, not a paid result. The live quote determines cost. Never sign a payment just to install or discover a skill.
 
+
+### Domain due diligence and homepage monitoring
+
+- Get DNS, registration and website technology signals in one domain report. Use the source status fields to tell which public sources answered.
+- Capture a homepage fingerprint, then provide it on a subsequent check to detect changes. Schedule the second call only when the wallet owner has authorized its cost.
+- Look up recent SEC filings by CIK and use the source links to review the filings directly.
+
+For an unsigned domain report quote:
+
+```sh
+curl -i -X POST https://api.lrsinteractive.co/v1/domain/report \
+  -H 'Content-Type: application/json' \
+  -d '{"domain":"example.com"}'
+```
+
 ## Support
 
 Questions or integration feedback: gary@lrsinteractive.co. Built by LRS Interactive LLC. This is an independent provider, not an official AgentCash or OpenClaw integration.

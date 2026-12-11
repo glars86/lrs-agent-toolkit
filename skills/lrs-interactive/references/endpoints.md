@@ -1,66 +1,63 @@
-# Endpoint reference
+# LRS Interactive endpoints
 
-All routes accept POST JSON at `https://api.lrsinteractive.co`. Examples are illustrative inputs, not instructions to execute paid calls. Use only the needed endpoints. Check the live OpenAPI and unsigned HTTP 402 quote before spending.
+Active profile: trial-v1. Base mainnet USDC. The live HTTP 402 quote is authoritative.
 
-| Endpoint | Standard USDC | Trial USDC (Dec 11, 2026 snapshot) |
-|---|---:|---:|
-| `/v1/url/verify` | 0.005 | 0.002 |
-| `/v1/url/metadata` | 0.01 | 0.002 |
-| `/v1/url/batch` | 0.02 | 0.005 |
-| `/v1/web/extract` | 0.005 | 0.002 |
-| `/v1/web/structured` | 0.015 | 0.003 |
-| `/v1/web/links` | 0.005 | 0.001 |
-| `/v1/web/batch` | 0.02 | 0.005 |
-| `/v1/crypto/price` | 0.01 | 0.003 |
-| `/v1/crypto/risk` | 0.025 | 0.01 |
-| `/v1/crypto/portfolio` | 0.05 | 0.005 |
-| `/v1/crypto/holders` | 0.025 | 0.005 |
-| `/v1/crypto/liquidity` | 0.025 | 0.005 |
-| `/v1/crypto/report` | 0.1 | 0.01 |
-| `/v1/document/text` | 0.015 | 0.005 |
-| `/v1/document/tables` | 0.05 | 0.008 |
-| `/v1/document/markdown` | 0.025 | 0.003 |
+| Endpoint | Product | USDC |
+| --- | --- | --- |
+| `POST /v1/url/verify` | Broken Citation Link and Redirect Check | 0.002 |
+| `POST /v1/url/metadata` | Webpage Metadata | 0.002 |
+| `POST /v1/url/batch` | Batch URL Checker | 0.005 |
+| `POST /v1/web/extract` | Webpage to Markdown | 0.002 |
+| `POST /v1/web/structured` | Structured Web Data | 0.003 |
+| `POST /v1/web/links` | Webpage Link Extraction | 0.001 |
+| `POST /v1/web/batch` | Convert Multiple Webpages to Markdown | 0.005 |
+| `POST /v1/crypto/price` | Base Token Spot Price | 0.003 |
+| `POST /v1/crypto/risk` | Base Token Contract Risk | 0.01 |
+| `POST /v1/crypto/portfolio` | Base Wallet Balances and Token Portfolio | 0.005 |
+| `POST /v1/crypto/holders` | Base Token Holder Analysis | 0.005 |
+| `POST /v1/crypto/liquidity` | Base DEX Liquidity Analysis | 0.005 |
+| `POST /v1/crypto/report` | Base Token Research Report | 0.01 |
+| `POST /v1/document/text` | PDF Text Extraction | 0.005 |
+| `POST /v1/document/tables` | PDF Table Extraction | 0.008 |
+| `POST /v1/document/markdown` | PDF to Markdown | 0.003 |
+| `POST /v1/domain/dns` | Domain DNS Records: A, AAAA, MX and NS | 0.003 |
+| `POST /v1/domain/rdap` | RDAP Domain Registration and Expiry | 0.004 |
+| `POST /v1/domain/technology` | Website Technology Signals from Headers and HTML | 0.004 |
+| `POST /v1/domain/company-site` | Company Profile from Its Public Website | 0.005 |
+| `POST /v1/domain/report` | Company Domain Report: DNS, RDAP and Website | 0.009 |
+| `POST /v1/domain/site-change` | Detect Homepage Content Changes by Fingerprint | 0.003 |
+| `POST /v1/company/filings` | Recent SEC EDGAR Filings by Company CIK | 0.006 |
 
-Historical prices above are not guarantees; live quote controls. USDC has six decimal places.
+## Broken Citation Link and Redirect Check
 
-## URL Verification
+Check whether a public citation link is broken and where it redirects. Returns reachability, exact HTTP status, final URL after redirects, redirect chain, content type, elapsed time and errors for one public URL. Validates accessibility, not factual accuracy or phishing risk.
+
 `POST /v1/url/verify`
 
-LRS Interactive: Verify a URL and check website availability for research citation links, link rot, and HTTP preflight checks. Returns reachability, exact HTTP status, final URL after redirects, redirect chain, content type, elapsed time and errors for one public URL. Validates accessibility, not factual accuracy or phishing risk.
-
-Example input:
 ```json
 {
   "url": "https://example.com/"
 }
 ```
 
-Top-level response fields: `requested_url`, `final_url`, `status_code`, `http_response_received`, `successful`, `redirects`, `content_type`, `error`, `elapsed_ms`.
-
-Search terms: url verification, broken links, http status, redirect checker, source validation
-
 ## Webpage Metadata
-`POST /v1/url/metadata`
 
 LRS Interactive: Extract webpage metadata for article research and citation preparation: page-declared title, description, author, publication date, site name and canonical URL when available. Includes HTTP reachability, status and redirect provenance. Publisher-declared fields are not independently verified.
 
-Example input:
+`POST /v1/url/metadata`
+
 ```json
 {
   "url": "https://example.com/"
 }
 ```
 
-Top-level response fields: `requested_url`, `final_url`, `status_code`, `http_response_received`, `successful`, `redirects`, `content_type`, `error`, `elapsed_ms`, `metadata`, `metadata_status`, `body_truncated`.
-
-Search terms: webpage metadata, article metadata, publication date, canonical url, source provenance
-
 ## Batch URL Checker
-`POST /v1/url/batch`
 
 LRS Interactive: Batch URL verification and broken link checking for up to five supplied public URLs in one request. Returns reachability, HTTP status, redirect destinations and per-URL results for website availability checks and research source triage. Checks supplied URLs, not a site crawl.
 
-Example input:
+`POST /v1/url/batch`
+
 ```json
 {
   "urls": [
@@ -69,64 +66,48 @@ Example input:
 }
 ```
 
-Top-level response fields: `count`, `successful`, `results`.
-
-Search terms: batch url check, broken links, http status, website availability, citation links
-
 ## Webpage to Markdown
-`POST /v1/web/extract`
 
 LRS Interactive: Convert a public webpage to clean Markdown for article reading, documentation extraction, web research and retrieval pipelines. Returns extracted static HTML content, page metadata, source URL, redirects and truncation indicators. Static pages only; no JavaScript rendering.
 
-Example input:
+`POST /v1/web/extract`
+
 ```json
 {
   "url": "https://example.com/"
 }
 ```
 
-Top-level response fields: `requested_url`, `final_url`, `status_code`, `http_response_received`, `successful`, `redirects`, `content_type`, `error`, `elapsed_ms`, `metadata`, `metadata_status`, `body_truncated`, `markdown`, `markdown_truncated`, `content_selection`, `extraction_status`, `provenance`.
-
-Search terms: webpage to markdown, web scraping, article extraction, url to markdown, content extraction
-
 ## Structured Web Data
-`POST /v1/web/structured`
 
 LRS Interactive: Extract structured data from a website: HTML tables with cell spans, JSON-LD and Schema.org declarations, and Open Graph metadata from public static HTML. Structured JSON with source provenance and truncation indicators for data collection and research. No JavaScript rendering.
 
-Example input:
+`POST /v1/web/structured`
+
 ```json
 {
   "url": "https://api.lrsinteractive.co/docs"
 }
 ```
 
-Top-level response fields: `requested_url`, `final_url`, `status_code`, `http_response_received`, `successful`, `redirects`, `content_type`, `error`, `elapsed_ms`, `metadata`, `metadata_status`, `body_truncated`, `tables`, `json_ld`, `open_graph`, `invalid_json_ld_count`, `structured_truncated`, `extraction_status`, `provenance`.
-
-Search terms: structured data, html tables, json-ld, schema.org, open graph
-
 ## Webpage Link Extraction
-`POST /v1/web/links`
 
 LRS Interactive: Extract links from a public webpage for research source discovery and link inventories. Returns deduplicated HTML hyperlinks, resolved URLs, anchor text, rel attributes, same-host classification and truncation indicators. No crawling or destination verification.
 
-Example input:
+`POST /v1/web/links`
+
 ```json
 {
   "url": "https://api.lrsinteractive.co/docs"
 }
 ```
 
-Top-level response fields: `requested_url`, `final_url`, `status_code`, `http_response_received`, `successful`, `redirects`, `content_type`, `error`, `elapsed_ms`, `metadata`, `metadata_status`, `body_truncated`, `links`, `base_url`, `base_ignored`, `anchors_examined`, `anchors_skipped`, `links_truncated`, `link_count`, `same_host_count`, `other_host_count`, `extraction_status`, `provenance`.
+## Convert Multiple Webpages to Markdown
 
-Search terms: link extraction, hyperlinks, anchor text, html links, web research
+Convert multiple public webpages to Markdown in one request. Accepts one to five URLs and extracts static HTML with page metadata, ordered per-page results and errors under shared time and size limits. Fixed price when at least one page yields content; no settlement if all fail. No JavaScript rendering.
 
-## Batch Webpage to Markdown
 `POST /v1/web/batch`
 
-LRS Interactive: Batch web scraping and content extraction from one to five public URLs in a single request. Converts static HTML to Markdown with metadata, ordered per-page results and errors under shared time and size limits. Fixed price when at least one page yields content; no settlement if all fail. No JavaScript rendering.
-
-Example input:
 ```json
 {
   "urls": [
@@ -135,150 +116,195 @@ Example input:
 }
 ```
 
-Top-level response fields: `count`, `successful`, `failed`, `partial`, `skipped`, `elapsed_ms`, `results`.
-
-Search terms: batch scraping, batch url extraction, webpage to markdown, content extraction, web research
-
 ## Base Token Spot Price
-`POST /v1/crypto/price`
 
 LRS Interactive: Look up Base mainnet ERC-20 token spot prices in USDC and compare direct USDC pools on Uniswap V2, Uniswap V3 and Aerodrome volatile pools. Returns selected pool, holdings, cross-pool spreads and block provenance. Not a market-wide or executable quote; no settlement without a qualifying snapshot.
 
-Example input:
+`POST /v1/crypto/price`
+
 ```json
 {
   "token_address": "0x4200000000000000000000000000000000000006"
 }
 ```
 
-Top-level response fields: `chain_id`, `network`, `block_number`, `block_hash`, `block_timestamp_utc`, `rpc_calls`, `elapsed_ms`, `limitations`, `token`, `quote_token`, `spot_price_usdc`, `primary_pool`, `selection_method`, `minimum_quote_holdings_usdc`, `pools_checked`, `pools_absent`, `pools_inactive`, `usable_pools`, `eligible_pools`, `all_pool_spread_pct`, `eligible_pool_spread_pct`, `pools`.
-
-Search terms: base token price, erc20 price, uniswap, aerodrome, dex price
-
 ## Base Token Contract Risk
-`POST /v1/crypto/risk`
 
 LRS Interactive: Analyze Base ERC-20 token contract risk indicators for due diligence: token metadata and supply, bytecode hashes, reported owner/admin roles and pause status, ERC-1967, standard ERC-1167 and legacy ZeppelinOS proxy indicators. Returns evidence with block provenance, not a security audit or safety rating.
 
-Example input:
+`POST /v1/crypto/risk`
+
 ```json
 {
-  "token_address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+  "token_address": "0x4200000000000000000000000000000000000006"
 }
 ```
 
-Top-level response fields: `chain_id`, `network`, `block_number`, `block_hash`, `block_timestamp_utc`, `rpc_calls`, `elapsed_ms`, `limitations`, `token`, `contract`, `metadata_probes`, `roles`, `paused`, `proxy_slots`, `proxy_patterns`, `standard_erc1167_detected`, `indicators`.
+## Base Wallet Balances and Token Portfolio
 
-Search terms: token risk, erc20 contract, proxy detection, admin roles, base
+Look up ETH and ERC-20 token balances and estimated USD values for a Base wallet address. Indexed ERC-20 discovery with independent native and token balance verification, bounded direct USDC pool prices, separate provider USD estimates, allocation and coverage. Up to 50 ERC-20 holdings and five price lookups; partial inventory, not a complete valuation or executable quote.
 
-## Base Wallet Portfolio
 `POST /v1/crypto/portfolio`
 
-LRS Interactive: Analyze a Base wallet portfolio and estimated holdings value. Indexed ERC-20 discovery with independent native and token balance verification, bounded direct USDC pool prices, separate provider USD estimates, allocation and coverage. Up to 50 ERC-20 holdings and five price lookups; partial inventory, not a complete valuation or executable quote.
-
-Example input:
 ```json
 {
-  "wallet_address": "0xbdfFc370Be166F5448315B50aB42Ee2C03D12246"
+  "wallet_address": "0x000000000000000000000000000000000000dead"
 }
 ```
 
-Top-level response fields: `chain_id`, `network`, `block_number`, `block_hash`, `block_timestamp_utc`, `rpc_calls`, `elapsed_ms`, `limitations`, `wallet_address`, `native_eth`, `holdings`, `coverage`, `indexed_calls`.
-
-Search terms: wallet portfolio, erc20 balances, base wallet, token holdings, portfolio analysis
-
 ## Base Token Holder Analysis
-`POST /v1/crypto/holders`
 
 LRS Interactive: Analyze Base ERC-20 token holder concentration and supply distribution. Up to 20 indexed holder candidates with independently checked on-chain balances and total supply, top 1/5/10/20 sample shares, holder code presence, coverage and block provenance. Address concentration, not beneficial ownership or guaranteed global ranking.
 
-Example input:
+`POST /v1/crypto/holders`
+
 ```json
 {
-  "token_address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+  "token_address": "0x4200000000000000000000000000000000000006"
 }
 ```
 
-Top-level response fields: `chain_id`, `network`, `block_number`, `block_hash`, `block_timestamp_utc`, `rpc_calls`, `elapsed_ms`, `limitations`, `token`, `holders`, `concentration`, `coverage`, `indexed_calls`.
-
-Search terms: token holders, holder concentration, erc20 supply, base tokens, token distribution
-
 ## Base DEX Liquidity Analysis
-`POST /v1/crypto/liquidity`
 
 LRS Interactive: Analyze Base token liquidity and recent DEX swap activity across up to three eligible direct USDC pools. Returns token balances, estimated pool asset values and distribution, 120/900-block swap counts, gross and directional USDC flows, coverage and block provenance. Sampled pools only; not executable depth or market-wide trading volume.
 
-Example input:
+`POST /v1/crypto/liquidity`
+
 ```json
 {
   "token_address": "0x4200000000000000000000000000000000000006"
 }
 ```
 
-Top-level response fields: `chain_id`, `network`, `block_number`, `block_hash`, `block_timestamp_utc`, `rpc_calls`, `elapsed_ms`, `limitations`, `token`, `quote_token`, `spot_price_usdc`, `eligible_pools`, `pools_checked`, `pools_sampled`, `eligible_pools_omitted`, `pool_selection`, `pools`, `sample_asset_value_usdc`, `trading_windows`, `historical_log_queries`.
-
-Search terms: dex liquidity, swap activity, base tokens, usdc pools, trading volume
-
 ## Base Token Research Report
-`POST /v1/crypto/report`
 
 LRS Interactive: Comprehensive Base token due diligence report combining price, contract risk observations, holder concentration and DEX liquidity/trading evidence at one pinned block. Includes cross-component consistency checks, consolidated findings and full component results. Bounded samples; not a safety rating or executable quote. All four components required.
 
-Example input:
+`POST /v1/crypto/report`
+
 ```json
 {
   "token_address": "0x4200000000000000000000000000000000000006"
 }
 ```
 
-Top-level response fields: `chain_id`, `network`, `block_number`, `block_hash`, `block_timestamp_utc`, `rpc_calls`, `elapsed_ms`, `limitations`, `token`, `components_completed`, `consistency_checks`, `findings`, `components`, `indexed_calls`.
-
-Search terms: token due diligence, base tokens, contract risk, holder concentration, dex liquidity
-
 ## PDF Text Extraction
-`POST /v1/document/text`
 
 LRS Interactive: Extract text from a public PDF URL for document research, report reading and indexing. Returns native PDF text page by page, document metadata, SHA256 fingerprint, source provenance and explicit partial coverage. Up to 8 MiB and 50 pages. No OCR or guaranteed reading order; no settlement without useful native text.
 
-Example input:
+`POST /v1/document/text`
+
 ```json
 {
   "url": "https://www.irs.gov/pub/irs-pdf/fw9.pdf"
 }
 ```
 
-Top-level response fields: `sha256`, `bytes`, `page_count`, `pages_processed`, `partial`, `elapsed_ms`, `total_elapsed_ms`, `source`, `limitations`, `metadata`, `pages`.
-
-Search terms: pdf to text, pdf text extraction, document metadata, native pdf text, document research
-
 ## PDF Table Extraction
-`POST /v1/document/tables`
 
 LRS Interactive: Extract tables from a public PDF URL for financial statements, reports and tabular data research. Returns native PDF table candidates as JSON rows and columns with source strings, page numbers, bounding boxes, document fingerprint and coverage notes. Ruled, aligned numeric and partially ruled layouts; first 10 pages, up to 20 tables. Heuristic, no OCR or guaranteed completeness; no settlement without a useful table.
 
-Example input:
+`POST /v1/document/tables`
+
 ```json
 {
   "url": "https://www.federalreserve.gov/publications/files/balance_sheet_developments_report_202412.pdf"
 }
 ```
 
-Top-level response fields: `sha256`, `bytes`, `page_count`, `pages_processed`, `partial`, `elapsed_ms`, `total_elapsed_ms`, `source`, `limitations`, `table_count`, `pages`.
-
-Search terms: pdf table extraction, financial tables, table to json, pdf data extraction, table rows
-
 ## PDF to Markdown
-`POST /v1/document/markdown`
 
 LRS Interactive: Convert PDF to Markdown for document research and retrieval pipelines. Extracts native PDF content from a public URL into page-level Markdown with heuristic headings, paragraphs, lists and simple tables, plus source fingerprint, provenance, metadata and explicit coverage notes. First 10 pages; no OCR or guaranteed reading order; no settlement without useful Markdown.
 
-Example input:
+`POST /v1/document/markdown`
+
 ```json
 {
   "url": "https://www.irs.gov/pub/irs-pdf/fw9.pdf"
 }
 ```
 
-Top-level response fields: `sha256`, `bytes`, `page_count`, `pages_processed`, `partial`, `elapsed_ms`, `total_elapsed_ms`, `source`, `limitations`, `metadata`, `pages_with_markdown`, `pages`.
+## Domain DNS Records: A, AAAA, MX and NS
 
-Search terms: pdf to markdown, document conversion, native pdf, markdown extraction, document research
+Look up address, mail exchanger and nameserver records for a public domain in one request. Each record type reports its status, results and truncation. Useful for checking mail routing and domain configuration. A missing domain can return an NXDOMAIN observation.
+
+`POST /v1/domain/dns`
+
+```json
+{
+  "domain": "example.com"
+}
+```
+
+## RDAP Domain Registration and Expiry
+
+Look up registry registration, expiration and update events, domain statuses and nameservers. Useful for checking domain age and renewal dates. Supports registrable domains under .com, .net and .org. Registrant contacts are omitted.
+
+`POST /v1/domain/rdap`
+
+```json
+{
+  "domain": "example.com"
+}
+```
+
+## Website Technology Signals from Headers and HTML
+
+Find visible server, framework and generator hints on a public company homepage. Returns selected HTTPS response headers and generator metadata with the source URL. Static HTML only, with no browser rendering or verified technology inventory.
+
+`POST /v1/domain/technology`
+
+```json
+{
+  "domain": "example.com"
+}
+```
+
+## Company Profile from Its Public Website
+
+Enrich a company domain with the homepage title, description, site name, canonical URL and structured organization names when present. Useful for reviewing leads or suppliers. Fields are site-declared and may be missing. No personal contacts or registry identity verification.
+
+`POST /v1/domain/company-site`
+
+```json
+{
+  "domain": "example.com"
+}
+```
+
+## Company Domain Report: DNS, RDAP and Website
+
+Research a public company domain in one request using DNS, registry events and homepage profile and technology signals. Useful for lead qualification or supplier due diligence. Each source includes its own status. Unsupported or unavailable sources may leave a partial report.
+
+`POST /v1/domain/report`
+
+```json
+{
+  "domain": "example.com"
+}
+```
+
+## Detect Homepage Content Changes by Fingerprint
+
+Capture a fingerprint of a public homepage or compare it with one from an earlier request. Useful for monitoring public vendor pages. Returns whether normalized static content changed. The first check returns no change verdict. No stored history, visual diff or JavaScript rendering.
+
+`POST /v1/domain/site-change`
+
+```json
+{
+  "domain": "example.com"
+}
+```
+
+## Recent SEC EDGAR Filings by Company CIK
+
+Find up to twenty recent SEC EDGAR filings for a company by CIK. Returns filed dates, form types, accession numbers and SEC index links. Useful for finding 10-K, 10-Q and 8-K filings in the recent results. No ticker lookup, form filter or historical archive search.
+
+`POST /v1/company/filings`
+
+```json
+{
+  "cik": "320193",
+  "limit": 1
+}
+```

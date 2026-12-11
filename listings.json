@@ -1,0 +1,1399 @@
+{
+  "profile": "trial-v1",
+  "listings": [
+    {
+      "url": "https://api.lrsinteractive.co/v1/url/verify",
+      "method": "POST",
+      "price_usdc_units": 2000,
+      "title": "Broken Citation Link and Redirect Check",
+      "description": "Check whether a public citation link is broken and where it redirects. Returns reachability, exact HTTP status, final URL after redirects, redirect chain, content type, elapsed time and errors for one public URL. Validates accessibility, not factual accuracy or phishing risk.",
+      "tags": [
+        "url verification",
+        "broken links",
+        "http status",
+        "redirect checker",
+        "citation links"
+      ],
+      "example": {
+        "url": "https://example.com/"
+      }
+    },
+    {
+      "url": "https://api.lrsinteractive.co/v1/url/metadata",
+      "method": "POST",
+      "price_usdc_units": 2000,
+      "title": "Webpage Metadata",
+      "description": "LRS Interactive: Extract webpage metadata for article research and citation preparation: page-declared title, description, author, publication date, site name and canonical URL when available. Includes HTTP reachability, status and redirect provenance. Publisher-declared fields are not independently verified.",
+      "tags": [
+        "webpage metadata",
+        "article metadata",
+        "publication date",
+        "canonical url",
+        "source provenance"
+      ],
+      "example": {
+        "url": "https://example.com/"
+      }
+    },
+    {
+      "url": "https://api.lrsinteractive.co/v1/url/batch",
+      "method": "POST",
+      "price_usdc_units": 5000,
+      "title": "Batch URL Checker",
+      "description": "LRS Interactive: Batch URL verification and broken link checking for up to five supplied public URLs in one request. Returns reachability, HTTP status, redirect destinations and per-URL results for website availability checks and research source triage. Checks supplied URLs, not a site crawl.",
+      "tags": [
+        "batch url check",
+        "broken links",
+        "http status",
+        "website availability",
+        "citation links"
+      ],
+      "example": {
+        "urls": [
+          "https://example.com/"
+        ]
+      }
+    },
+    {
+      "url": "https://api.lrsinteractive.co/v1/web/extract",
+      "method": "POST",
+      "price_usdc_units": 2000,
+      "title": "Webpage to Markdown",
+      "description": "LRS Interactive: Convert a public webpage to clean Markdown for article reading, documentation extraction, web research and retrieval pipelines. Returns extracted static HTML content, page metadata, source URL, redirects and truncation indicators. Static pages only; no JavaScript rendering.",
+      "tags": [
+        "webpage to markdown",
+        "web scraping",
+        "article extraction",
+        "url to markdown",
+        "content extraction"
+      ],
+      "example": {
+        "url": "https://example.com/"
+      }
+    },
+    {
+      "url": "https://api.lrsinteractive.co/v1/web/structured",
+      "method": "POST",
+      "price_usdc_units": 3000,
+      "title": "Structured Web Data",
+      "description": "LRS Interactive: Extract structured data from a website: HTML tables with cell spans, JSON-LD and Schema.org declarations, and Open Graph metadata from public static HTML. Structured JSON with source provenance and truncation indicators for data collection and research. No JavaScript rendering.",
+      "tags": [
+        "structured data",
+        "html tables",
+        "json-ld",
+        "schema.org",
+        "open graph"
+      ],
+      "example": {
+        "url": "https://api.lrsinteractive.co/docs"
+      }
+    },
+    {
+      "url": "https://api.lrsinteractive.co/v1/web/links",
+      "method": "POST",
+      "price_usdc_units": 1000,
+      "title": "Webpage Link Extraction",
+      "description": "LRS Interactive: Extract links from a public webpage for research source discovery and link inventories. Returns deduplicated HTML hyperlinks, resolved URLs, anchor text, rel attributes, same-host classification and truncation indicators. No crawling or destination verification.",
+      "tags": [
+        "link extraction",
+        "hyperlinks",
+        "anchor text",
+        "html links",
+        "web research"
+      ],
+      "example": {
+        "url": "https://api.lrsinteractive.co/docs"
+      }
+    },
+    {
+      "url": "https://api.lrsinteractive.co/v1/web/batch",
+      "method": "POST",
+      "price_usdc_units": 5000,
+      "title": "Convert Multiple Webpages to Markdown",
+      "description": "Convert multiple public webpages to Markdown in one request. Accepts one to five URLs and extracts static HTML with page metadata, ordered per-page results and errors under shared time and size limits. Fixed price when at least one page yields content; no settlement if all fail. No JavaScript rendering.",
+      "tags": [
+        "batch scraping",
+        "batch url extraction",
+        "webpage to markdown",
+        "content extraction",
+        "bulk markdown conversion"
+      ],
+      "example": {
+        "urls": [
+          "https://example.com/"
+        ]
+      }
+    },
+    {
+      "url": "https://api.lrsinteractive.co/v1/crypto/price",
+      "method": "POST",
+      "price_usdc_units": 3000,
+      "title": "Base Token Spot Price",
+      "description": "LRS Interactive: Look up Base mainnet ERC-20 token spot prices in USDC and compare direct USDC pools on Uniswap V2, Uniswap V3 and Aerodrome volatile pools. Returns selected pool, holdings, cross-pool spreads and block provenance. Not a market-wide or executable quote; no settlement without a qualifying snapshot.",
+      "tags": [
+        "base token price",
+        "erc20 price",
+        "uniswap",
+        "aerodrome",
+        "dex price"
+      ],
+      "example": {
+        "token_address": "0x4200000000000000000000000000000000000006"
+      }
+    },
+    {
+      "url": "https://api.lrsinteractive.co/v1/crypto/risk",
+      "method": "POST",
+      "price_usdc_units": 10000,
+      "title": "Base Token Contract Risk",
+      "description": "LRS Interactive: Analyze Base ERC-20 token contract risk indicators for due diligence: token metadata and supply, bytecode hashes, reported owner/admin roles and pause status, ERC-1967, standard ERC-1167 and legacy ZeppelinOS proxy indicators. Returns evidence with block provenance, not a security audit or safety rating.",
+      "tags": [
+        "token risk",
+        "erc20 contract",
+        "proxy detection",
+        "admin roles",
+        "base"
+      ],
+      "example": {
+        "token_address": "0x4200000000000000000000000000000000000006"
+      }
+    },
+    {
+      "url": "https://api.lrsinteractive.co/v1/crypto/portfolio",
+      "method": "POST",
+      "price_usdc_units": 5000,
+      "title": "Base Wallet Balances and Token Portfolio",
+      "description": "Look up ETH and ERC-20 token balances and estimated USD values for a Base wallet address. Indexed ERC-20 discovery with independent native and token balance verification, bounded direct USDC pool prices, separate provider USD estimates, allocation and coverage. Up to 50 ERC-20 holdings and five price lookups; partial inventory, not a complete valuation or executable quote.",
+      "tags": [
+        "wallet portfolio",
+        "erc20 balances",
+        "base wallet",
+        "token holdings",
+        "wallet balance lookup"
+      ],
+      "example": {
+        "wallet_address": "0x000000000000000000000000000000000000dead"
+      }
+    },
+    {
+      "url": "https://api.lrsinteractive.co/v1/crypto/holders",
+      "method": "POST",
+      "price_usdc_units": 5000,
+      "title": "Base Token Holder Analysis",
+      "description": "LRS Interactive: Analyze Base ERC-20 token holder concentration and supply distribution. Up to 20 indexed holder candidates with independently checked on-chain balances and total supply, top 1/5/10/20 sample shares, holder code presence, coverage and block provenance. Address concentration, not beneficial ownership or guaranteed global ranking.",
+      "tags": [
+        "token holders",
+        "holder concentration",
+        "erc20 supply",
+        "base tokens",
+        "token distribution"
+      ],
+      "example": {
+        "token_address": "0x4200000000000000000000000000000000000006"
+      }
+    },
+    {
+      "url": "https://api.lrsinteractive.co/v1/crypto/liquidity",
+      "method": "POST",
+      "price_usdc_units": 5000,
+      "title": "Base DEX Liquidity Analysis",
+      "description": "LRS Interactive: Analyze Base token liquidity and recent DEX swap activity across up to three eligible direct USDC pools. Returns token balances, estimated pool asset values and distribution, 120/900-block swap counts, gross and directional USDC flows, coverage and block provenance. Sampled pools only; not executable depth or market-wide trading volume.",
+      "tags": [
+        "dex liquidity",
+        "swap activity",
+        "base tokens",
+        "usdc pools",
+        "trading volume"
+      ],
+      "example": {
+        "token_address": "0x4200000000000000000000000000000000000006"
+      }
+    },
+    {
+      "url": "https://api.lrsinteractive.co/v1/crypto/report",
+      "method": "POST",
+      "price_usdc_units": 10000,
+      "title": "Base Token Research Report",
+      "description": "LRS Interactive: Comprehensive Base token due diligence report combining price, contract risk observations, holder concentration and DEX liquidity/trading evidence at one pinned block. Includes cross-component consistency checks, consolidated findings and full component results. Bounded samples; not a safety rating or executable quote. All four components required.",
+      "tags": [
+        "token due diligence",
+        "base tokens",
+        "contract risk",
+        "holder concentration",
+        "dex liquidity"
+      ],
+      "example": {
+        "token_address": "0x4200000000000000000000000000000000000006"
+      }
+    },
+    {
+      "url": "https://api.lrsinteractive.co/v1/document/text",
+      "method": "POST",
+      "price_usdc_units": 5000,
+      "title": "PDF Text Extraction",
+      "description": "LRS Interactive: Extract text from a public PDF URL for document research, report reading and indexing. Returns native PDF text page by page, document metadata, SHA256 fingerprint, source provenance and explicit partial coverage. Up to 8 MiB and 50 pages. No OCR or guaranteed reading order; no settlement without useful native text.",
+      "tags": [
+        "pdf to text",
+        "pdf text extraction",
+        "document metadata",
+        "native pdf text",
+        "document research"
+      ],
+      "example": {
+        "url": "https://www.irs.gov/pub/irs-pdf/fw9.pdf"
+      }
+    },
+    {
+      "url": "https://api.lrsinteractive.co/v1/document/tables",
+      "method": "POST",
+      "price_usdc_units": 8000,
+      "title": "PDF Table Extraction",
+      "description": "LRS Interactive: Extract tables from a public PDF URL for financial statements, reports and tabular data research. Returns native PDF table candidates as JSON rows and columns with source strings, page numbers, bounding boxes, document fingerprint and coverage notes. Ruled, aligned numeric and partially ruled layouts; first 10 pages, up to 20 tables. Heuristic, no OCR or guaranteed completeness; no settlement without a useful table.",
+      "tags": [
+        "pdf table extraction",
+        "financial tables",
+        "table to json",
+        "pdf data extraction",
+        "table rows"
+      ],
+      "example": {
+        "url": "https://www.federalreserve.gov/publications/files/balance_sheet_developments_report_202412.pdf"
+      }
+    },
+    {
+      "url": "https://api.lrsinteractive.co/v1/document/markdown",
+      "method": "POST",
+      "price_usdc_units": 3000,
+      "title": "PDF to Markdown",
+      "description": "LRS Interactive: Convert PDF to Markdown for document research and retrieval pipelines. Extracts native PDF content from a public URL into page-level Markdown with heuristic headings, paragraphs, lists and simple tables, plus source fingerprint, provenance, metadata and explicit coverage notes. First 10 pages; no OCR or guaranteed reading order; no settlement without useful Markdown.",
+      "tags": [
+        "pdf to markdown",
+        "document conversion",
+        "native pdf",
+        "markdown extraction",
+        "document research"
+      ],
+      "example": {
+        "url": "https://www.irs.gov/pub/irs-pdf/fw9.pdf"
+      }
+    },
+    {
+      "url": "https://api.lrsinteractive.co/v1/domain/dns",
+      "method": "POST",
+      "price_usdc_units": 3000,
+      "title": "Domain DNS Records: A, AAAA, MX and NS",
+      "description": "Look up address, mail exchanger and nameserver records for a public domain in one request. Each record type reports its status, results and truncation. Useful for checking mail routing and domain configuration. A missing domain can return an NXDOMAIN observation.",
+      "tags": [
+        "DNS lookup",
+        "MX records",
+        "name servers"
+      ],
+      "example": {
+        "domain": "example.com"
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "object",
+            "properties": {
+              "dns": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "type": "string"
+                  },
+                  "records": {
+                    "type": "object",
+                    "properties": {
+                      "A": {
+                        "type": "object",
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          },
+                          "answers": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "string"
+                                },
+                                "ttl": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "value",
+                                "ttl"
+                              ]
+                            }
+                          },
+                          "truncated": {
+                            "type": "boolean"
+                          },
+                          "reason": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "status"
+                        ]
+                      },
+                      "AAAA": {
+                        "type": "object",
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          },
+                          "answers": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "string"
+                                },
+                                "ttl": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "value",
+                                "ttl"
+                              ]
+                            }
+                          },
+                          "truncated": {
+                            "type": "boolean"
+                          },
+                          "reason": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "status"
+                        ]
+                      },
+                      "MX": {
+                        "type": "object",
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          },
+                          "answers": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "string"
+                                },
+                                "ttl": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "value",
+                                "ttl"
+                              ]
+                            }
+                          },
+                          "truncated": {
+                            "type": "boolean"
+                          },
+                          "reason": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "status"
+                        ]
+                      },
+                      "NS": {
+                        "type": "object",
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          },
+                          "answers": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "string"
+                                },
+                                "ttl": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "value",
+                                "ttl"
+                              ]
+                            }
+                          },
+                          "truncated": {
+                            "type": "boolean"
+                          },
+                          "reason": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "status"
+                        ]
+                      }
+                    },
+                    "required": []
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            },
+            "required": [
+              "dns"
+            ]
+          }
+        },
+        "required": [
+          "domain",
+          "sources"
+        ]
+      },
+      "result_example": {
+        "domain": "example.com",
+        "sources": {
+          "dns": {
+            "status": "ok",
+            "source": "Google Public DNS",
+            "records": {
+              "A": {
+                "status": "ok",
+                "answers": [
+                  {
+                    "name": "example.com.",
+                    "value": "104.20.23.154",
+                    "ttl": 300
+                  }
+                ],
+                "truncated": false
+              },
+              "AAAA": {
+                "status": "ok",
+                "answers": [
+                  {
+                    "name": "example.com.",
+                    "value": "2606:4700:10::6814:179a",
+                    "ttl": 300
+                  }
+                ],
+                "truncated": false
+              },
+              "MX": {
+                "status": "ok",
+                "answers": [
+                  {
+                    "name": "example.com.",
+                    "value": "0 .",
+                    "ttl": 300
+                  }
+                ],
+                "truncated": false
+              },
+              "NS": {
+                "status": "ok",
+                "answers": [
+                  {
+                    "name": "example.com.",
+                    "value": "elliott.ns.cloudflare.com.",
+                    "ttl": 300
+                  }
+                ],
+                "truncated": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "url": "https://api.lrsinteractive.co/v1/domain/rdap",
+      "method": "POST",
+      "price_usdc_units": 4000,
+      "title": "RDAP Domain Registration and Expiry",
+      "description": "Look up registry registration, expiration and update events, domain statuses and nameservers. Useful for checking domain age and renewal dates. Supports registrable domains under .com, .net and .org. Registrant contacts are omitted.",
+      "tags": [
+        "RDAP",
+        "domain registration",
+        "domain expiration"
+      ],
+      "example": {
+        "domain": "example.com"
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "object",
+            "properties": {
+              "rdap": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string"
+                  },
+                  "source_url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "domain_status": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "events": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "action": {
+                          "type": "string"
+                        },
+                        "date": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "action",
+                        "date"
+                      ]
+                    }
+                  },
+                  "nameservers": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            },
+            "required": [
+              "rdap"
+            ]
+          }
+        },
+        "required": [
+          "domain",
+          "sources"
+        ]
+      },
+      "result_example": {
+        "domain": "example.com",
+        "sources": {
+          "rdap": {
+            "status": "ok",
+            "source_url": "https://rdap.verisign.com/com/v1/domain/example.com",
+            "domain_status": [
+              "client transfer prohibited"
+            ],
+            "nameservers": [
+              "ELLIOTT.NS.CLOUDFLARE.COM"
+            ],
+            "events": [
+              {
+                "action": "registration",
+                "date": "1995-08-14T04:00:00Z"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "url": "https://api.lrsinteractive.co/v1/domain/technology",
+      "method": "POST",
+      "price_usdc_units": 4000,
+      "title": "Website Technology Signals from Headers and HTML",
+      "description": "Find visible server, framework and generator hints on a public company homepage. Returns selected HTTPS response headers and generator metadata with the source URL. Static HTML only, with no browser rendering or verified technology inventory.",
+      "tags": [
+        "technology detection",
+        "website headers",
+        "static HTML"
+      ],
+      "example": {
+        "domain": "example.com"
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "provenance": {
+            "type": "string"
+          },
+          "technology": {
+            "type": "object",
+            "properties": {
+              "generators": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "headers": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "generators",
+              "headers"
+            ]
+          }
+        },
+        "required": [
+          "domain",
+          "source_url",
+          "provenance",
+          "technology"
+        ]
+      },
+      "result_example": {
+        "domain": "example.com",
+        "source_url": "https://example.com/",
+        "provenance": "Declared by the public homepage. Technology signals are unverified.",
+        "technology": {
+          "generators": [],
+          "headers": {
+            "Server": "cloudflare"
+          }
+        }
+      }
+    },
+    {
+      "url": "https://api.lrsinteractive.co/v1/domain/company-site",
+      "method": "POST",
+      "price_usdc_units": 5000,
+      "title": "Company Profile from Its Public Website",
+      "description": "Enrich a company domain with the homepage title, description, site name, canonical URL and structured organization names when present. Useful for reviewing leads or suppliers. Fields are site-declared and may be missing. No personal contacts or registry identity verification.",
+      "tags": [
+        "company profile",
+        "website enrichment",
+        "organization metadata"
+      ],
+      "example": {
+        "domain": "example.com"
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "provenance": {
+            "type": "string"
+          },
+          "company_site": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "site_name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "canonical_url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "organization_names": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "title",
+              "description",
+              "site_name",
+              "canonical_url",
+              "organization_names"
+            ]
+          }
+        },
+        "required": [
+          "domain",
+          "source_url",
+          "provenance",
+          "company_site"
+        ]
+      },
+      "result_example": {
+        "domain": "example.com",
+        "source_url": "https://example.com/",
+        "provenance": "Declared by the public homepage. Technology signals are unverified.",
+        "company_site": {
+          "title": "Example Domain",
+          "description": null,
+          "site_name": null,
+          "canonical_url": null,
+          "organization_names": []
+        }
+      }
+    },
+    {
+      "url": "https://api.lrsinteractive.co/v1/domain/report",
+      "method": "POST",
+      "price_usdc_units": 9000,
+      "title": "Company Domain Report: DNS, RDAP and Website",
+      "description": "Research a public company domain in one request using DNS, registry events and homepage profile and technology signals. Useful for lead qualification or supplier due diligence. Each source includes its own status. Unsupported or unavailable sources may leave a partial report.",
+      "tags": [
+        "domain research",
+        "company enrichment",
+        "due diligence"
+      ],
+      "example": {
+        "domain": "example.com"
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "object",
+            "properties": {
+              "dns": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "type": "string"
+                  },
+                  "records": {
+                    "type": "object",
+                    "properties": {
+                      "A": {
+                        "type": "object",
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          },
+                          "answers": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "string"
+                                },
+                                "ttl": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "value",
+                                "ttl"
+                              ]
+                            }
+                          },
+                          "truncated": {
+                            "type": "boolean"
+                          },
+                          "reason": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "status"
+                        ]
+                      },
+                      "AAAA": {
+                        "type": "object",
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          },
+                          "answers": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "string"
+                                },
+                                "ttl": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "value",
+                                "ttl"
+                              ]
+                            }
+                          },
+                          "truncated": {
+                            "type": "boolean"
+                          },
+                          "reason": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "status"
+                        ]
+                      },
+                      "MX": {
+                        "type": "object",
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          },
+                          "answers": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "string"
+                                },
+                                "ttl": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "value",
+                                "ttl"
+                              ]
+                            }
+                          },
+                          "truncated": {
+                            "type": "boolean"
+                          },
+                          "reason": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "status"
+                        ]
+                      },
+                      "NS": {
+                        "type": "object",
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          },
+                          "answers": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "string"
+                                },
+                                "ttl": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "value",
+                                "ttl"
+                              ]
+                            }
+                          },
+                          "truncated": {
+                            "type": "boolean"
+                          },
+                          "reason": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "status"
+                        ]
+                      }
+                    },
+                    "required": []
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              },
+              "rdap": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string"
+                  },
+                  "source_url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "domain_status": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "events": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "action": {
+                          "type": "string"
+                        },
+                        "date": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "action",
+                        "date"
+                      ]
+                    }
+                  },
+                  "nameservers": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              },
+              "website": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string"
+                  },
+                  "source_url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "technology": {
+                    "type": "object",
+                    "properties": {
+                      "generators": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "headers": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "generators",
+                      "headers"
+                    ]
+                  },
+                  "company_site": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "description": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "site_name": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "canonical_url": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "organization_names": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "description",
+                      "site_name",
+                      "canonical_url",
+                      "organization_names"
+                    ]
+                  },
+                  "provenance": {
+                    "type": "string"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            },
+            "required": [
+              "dns",
+              "rdap",
+              "website"
+            ]
+          }
+        },
+        "required": [
+          "domain",
+          "sources"
+        ]
+      },
+      "result_example": {
+        "domain": "example.com",
+        "sources": {
+          "dns": {
+            "status": "ok",
+            "source": "Google Public DNS",
+            "records": {
+              "A": {
+                "status": "ok",
+                "answers": [
+                  {
+                    "name": "example.com.",
+                    "value": "104.20.23.154",
+                    "ttl": 300
+                  }
+                ],
+                "truncated": false
+              },
+              "AAAA": {
+                "status": "ok",
+                "answers": [
+                  {
+                    "name": "example.com.",
+                    "value": "2606:4700:10::6814:179a",
+                    "ttl": 300
+                  }
+                ],
+                "truncated": false
+              },
+              "MX": {
+                "status": "ok",
+                "answers": [
+                  {
+                    "name": "example.com.",
+                    "value": "0 .",
+                    "ttl": 300
+                  }
+                ],
+                "truncated": false
+              },
+              "NS": {
+                "status": "ok",
+                "answers": [
+                  {
+                    "name": "example.com.",
+                    "value": "elliott.ns.cloudflare.com.",
+                    "ttl": 300
+                  }
+                ],
+                "truncated": false
+              }
+            }
+          },
+          "rdap": {
+            "status": "ok",
+            "source_url": "https://rdap.verisign.com/com/v1/domain/example.com",
+            "domain_status": [
+              "client transfer prohibited"
+            ],
+            "nameservers": [
+              "ELLIOTT.NS.CLOUDFLARE.COM"
+            ],
+            "events": [
+              {
+                "action": "registration",
+                "date": "1995-08-14T04:00:00Z"
+              }
+            ]
+          },
+          "website": {
+            "status": "ok",
+            "source_url": "https://example.com/",
+            "provenance": "Declared by the public homepage. Technology signals are unverified.",
+            "technology": {
+              "generators": [],
+              "headers": {
+                "Server": "cloudflare"
+              }
+            },
+            "company_site": {
+              "title": "Example Domain",
+              "description": null,
+              "site_name": null,
+              "canonical_url": null,
+              "organization_names": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "url": "https://api.lrsinteractive.co/v1/domain/site-change",
+      "method": "POST",
+      "price_usdc_units": 3000,
+      "title": "Detect Homepage Content Changes by Fingerprint",
+      "description": "Capture a fingerprint of a public homepage or compare it with one from an earlier request. Useful for monitoring public vendor pages. Returns whether normalized static content changed. The first check returns no change verdict. No stored history, visual diff or JavaScript rendering.",
+      "tags": [
+        "homepage change",
+        "website monitoring",
+        "content fingerprint"
+      ],
+      "example": {
+        "domain": "example.com"
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "fingerprint": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "fingerprint_version": {
+            "type": "string"
+          },
+          "changed": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "coverage": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "source_url",
+          "fingerprint",
+          "fingerprint_version",
+          "changed",
+          "coverage"
+        ]
+      },
+      "result_example": {
+        "domain": "example.com",
+        "source_url": "https://example.com/",
+        "fingerprint": "a9c2e51c06da7abf865d183245ea9a7584e9683dc11ad0a713251df754bf839f",
+        "fingerprint_version": "lrs-static-homepage-v1",
+        "changed": null,
+        "coverage": "Normalized static homepage content. No JavaScript execution or stored snapshots."
+      }
+    },
+    {
+      "url": "https://api.lrsinteractive.co/v1/company/filings",
+      "method": "POST",
+      "price_usdc_units": 6000,
+      "title": "Recent SEC EDGAR Filings by Company CIK",
+      "description": "Find up to twenty recent SEC EDGAR filings for a company by CIK. Returns filed dates, form types, accession numbers and SEC index links. Useful for finding 10-K, 10-Q and 8-K filings in the recent results. No ticker lookup, form filter or historical archive search.",
+      "tags": [
+        "SEC EDGAR",
+        "company filings",
+        "CIK lookup"
+      ],
+      "example": {
+        "cik": "320193",
+        "limit": 1
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "cik": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "filings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "accession": {
+                  "type": "string"
+                },
+                "filed": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "form": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "accession",
+                "filed",
+                "form",
+                "url"
+              ]
+            }
+          },
+          "company_name": {
+            "type": "string"
+          },
+          "coverage": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "cik",
+          "source",
+          "filings"
+        ]
+      },
+      "result_example": {
+        "cik": "0000320193",
+        "source": "SEC EDGAR",
+        "company_name": "Apple Inc.",
+        "filings": [
+          {
+            "accession": "0000320193-24-000123",
+            "filed": "2024-11-01",
+            "form": "10-K",
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/0000320193-24-000123-index.htm"
+          }
+        ],
+        "coverage": "Recent filings in SEC's submission index."
+      }
+    }
+  ]
+}
