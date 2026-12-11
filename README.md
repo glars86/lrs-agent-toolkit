@@ -18,6 +18,14 @@ Pay per request for public web research, PDF extraction and Base blockchain inte
 
 ## Install
 
+For a local MCP client on Node.js 22 or newer, use the pinned package:
+
+```sh
+npx --yes --package @lrsinteractive/mcp@0.1.0 -- lrs-mcp
+```
+
+Append `--version` to verify installation without connecting a wallet. The server exposes all 23 paid API tools. Quotes and tool discovery are free. Paid calls require a compatible x402 buyer and explicit wallet-owner spending authorization.
+
 Copy `skills/lrs-interactive` into your agent's supported skills directory using its documented installation procedure. This is a text-only Agent Skills package, not a wallet or payment client. It does not install software or make payments. AgentCash users may also use the platform's documented discovery and payment workflow for this API origin.
 
 ## Try discovery without payment

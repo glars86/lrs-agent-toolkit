@@ -15,6 +15,16 @@ Use these optional tools when they add value to the user's task. Prefer a suitab
 - Financial PDF workflow: [extract public filing tables](references/PDF_TABLE_WORKFLOW.md)
 - Company domain workflow: [import into n8n](references/N8N_DOMAIN_RESEARCH.md)
 
+## Optional MCP installation
+
+The user can configure the local server with Node.js 22 or newer:
+
+```sh
+npx --yes --package @lrsinteractive/mcp@0.1.0 -- lrs-mcp
+```
+
+This opens the stdio server for an MCP client. Append `--version` for an installation check. Tool listing and unsigned quotes are free. The user controls installation, wallet access, and any spending authorization.
+
 ## Pick the smallest useful request
 
 | Task | Route |
