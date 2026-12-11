@@ -1,0 +1,38 @@
+# LRS Interactive Agent Toolkit
+
+Pay per request for public web research, PDF extraction and Base blockchain intelligence. No LRS subscription or API key required; a compatible x402 v2 payment client and authorized Base USDC spending are needed for paid requests.
+
+## What you can do
+
+- Verify broken citation links and publisher-declared metadata.
+- Convert static webpages to Markdown, extract tables and links, or batch up to five URLs.
+- Extract native text, tables and Markdown from public PDFs (no OCR).
+- Research Base token prices, contract observations, sampled holders and liquidity, and partial wallet portfolios.
+
+[Agent skill](skills/lrs-interactive/SKILL.md) · [Route examples](skills/lrs-interactive/references/endpoints.md) · [API documentation](https://api.lrsinteractive.co/docs) · [Live OpenAPI](https://api.lrsinteractive.co/openapi.json)
+
+## Install
+
+Copy `skills/lrs-interactive` into your agent's supported skills directory using its documented installation procedure. This is a text-only Agent Skills package, not a wallet or payment client. It does not install software or make payments. AgentCash users may also use the platform's documented discovery and payment workflow for this API origin.
+
+## Try discovery without payment
+
+From a shell with curl installed:
+
+```sh
+curl -fsS https://api.lrsinteractive.co/openapi.json
+```
+
+To obtain a quote for URL verification (POSIX shell syntax):
+
+```sh
+curl -i -X POST https://api.lrsinteractive.co/v1/url/verify \
+  -H 'Content-Type: application/json' \
+  -d '{"url":"https://example.com/"}'
+```
+
+Expect HTTP 402 and a payment challenge, not a paid result. The live quote determines cost. Never sign a payment just to install or discover a skill.
+
+## Support
+
+Questions or integration feedback: gary@lrsinteractive.co. Built by LRS Interactive LLC. This is an independent provider, not an official AgentCash or OpenClaw integration.
