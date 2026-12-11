@@ -11,6 +11,11 @@ Pay per request for public web research, PDF extraction and Base blockchain inte
 
 [Agent skill](skills/lrs-interactive/SKILL.md) · [Route examples](skills/lrs-interactive/references/endpoints.md) · [API documentation](https://api.lrsinteractive.co/docs) · [Live OpenAPI](https://api.lrsinteractive.co/openapi.json)
 
+## Start with a workflow
+
+- **Financial research:** Extract rows from a public financial PDF and keep page references for review. Start with the Federal Reserve sample and an unsigned quote. [Financial PDF workflow](skills/lrs-interactive/references/PDF_TABLE_WORKFLOW.md)
+- **Supplier or lead qualification:** Import the n8n workflow to collect DNS, domain registration and homepage evidence. Run a manual sample before scheduling or raising the spending cap. [n8n workflow](N8N_DOMAIN_RESEARCH.md) · [Apify Actor](https://apify.com/lrsinteractive/lrs-domain-research)
+
 ## Install
 
 Copy `skills/lrs-interactive` into your agent's supported skills directory using its documented installation procedure. This is a text-only Agent Skills package, not a wallet or payment client. It does not install software or make payments. AgentCash users may also use the platform's documented discovery and payment workflow for this API origin.
