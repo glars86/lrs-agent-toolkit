@@ -2,6 +2,10 @@
 
 Pay per request for public web research, PDF extraction and Base blockchain intelligence. No LRS subscription or API key required; a compatible x402 v2 payment client and authorized Base USDC spending are needed for paid requests.
 
+[Connect your agent](integrations/README.md) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.glars86%2Flrs-mcp/versions/latest) · [Agent Skill](https://skills.sh/glars86/lrs-agent-toolkit/lrs-interactive)
+
+Try PDF table discovery locally without a wallet or model key. [Run the Python examples](integrations/README.md#python) with OpenAI Agents SDK or LangChain, or copy a configuration for Cursor, VS Code, Claude Code, Codex or Gemini CLI. Payment requires a separate authorized buyer.
+
 ## What you can do
 
 - Verify broken citation links and publisher-declared metadata.
