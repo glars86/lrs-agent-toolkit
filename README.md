@@ -22,6 +22,8 @@ Try PDF table discovery locally without a wallet or model key. [Run the Python e
 
 ## Install
 
+Use [task recipes and offline examples](acquisition-workflows/WORKLOADS.md) to verify citations, extract financial tables from public PDFs, qualify suppliers, monitor static homepage changes, or investigate Base token liquidity and holder concentration.
+
 For a local MCP client on Node.js 22 or newer, use the pinned package:
 
 ```sh

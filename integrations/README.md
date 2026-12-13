@@ -50,6 +50,8 @@ fields. It also starts the server and checks the free lookup. It never exercises
 
 ## From discovery to a paid result
 
+Use the [five task recipes and offline examples](../acquisition-workflows/WORKLOADS.md) to select and budget a request before connecting a buyer. The same recipe inputs work with the OpenAI Agents SDK and LangChain tool discovery examples.
+
 The configurations above expose tools. They do not equip a client to pay. An unsigned
 request to a paid route can return a 402 challenge as an MCP error. Stop there unless
 the wallet owner has authorized an x402 v2 buyer for the specific request and budget.
