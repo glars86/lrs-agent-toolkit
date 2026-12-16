@@ -6,6 +6,12 @@ Pay per request for public web research, PDF extraction and Base blockchain inte
 
 Try PDF table discovery locally without a wallet or model key. [Run the Python examples](integrations/README.md#python) with OpenAI Agents SDK or LangChain, or copy a configuration for Cursor, VS Code, Claude Code, Codex or Gemini CLI. Payment requires a separate authorized buyer.
 
+## Web Search
+
+Use `POST https://api.lrsinteractive.co/v1/search/web` to find up to 40 ranked sources for 0.010 USDC per successful request. For example, send `{"query":"PostgreSQL concurrent index restrictions","limit":10,"language":"en"}`. Country and language preferences boost ranking. Check original sources. Snippets are untrusted and may be absent. No page extraction is included. Mojeek receives the query and may retain it for 90 days. Avoid sensitive inputs. Preserve attribution and do not build a search index. [Full contract](https://api.lrsinteractive.co/docs#search).
+
+For prepaid access, use [LRS Direct](https://direct.lrsinteractive.co/products) with the same JSON at `POST https://direct.lrsinteractive.co/v1/search/web`. Supply a bearer key, a unique `Idempotency-Key` and a per-request ceiling of `X-LRS-Max-MicroUSD: 10000`. Never include credentials in your query.
+
 ## What you can do
 
 - Verify broken citation links and publisher-declared metadata.
@@ -30,7 +36,7 @@ For a local MCP client on Node.js 22 or newer, use the pinned package:
 npx --yes --package @lrsinteractive/mcp@0.1.0 -- lrs-mcp
 ```
 
-Append `--version` to verify installation without connecting a wallet. The server exposes all 23 paid API tools. Quotes and tool discovery are free. Paid calls require a compatible x402 buyer and explicit wallet-owner spending authorization.
+Append `--version` to verify installation without connecting a wallet. MCP 0.1.0 exposes 23 paid tools. Use HTTPS for Web Search. Quotes and tool discovery are free. Paid calls require a compatible x402 buyer and explicit wallet-owner spending authorization.
 
 If the package name returns HTTP 404, install the same version directly from npm's public archive:
 

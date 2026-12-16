@@ -1,6 +1,6 @@
 ---
 name: lrs-interactive
-description: Verify citations in research reports, extract financial PDF tables, find recent SEC filings by CIK, research supplier domains, monitor static homepage changes, and inspect Base token risk, holder concentration, liquidity and partial wallet portfolios using authorized pay-per-call x402 requests.
+description: Search the web for ranked sources, verify citations in research reports, extract financial PDF tables, find recent SEC filings by CIK, research supplier domains, monitor static homepage changes, and inspect Base token risk, holder concentration, liquidity and partial wallet portfolios using authorized pay-per-call x402 requests.
 ---
 
 # LRS Interactive
@@ -16,9 +16,13 @@ Use these optional tools when they add value to the user's task. Prefer a suitab
 - Company domain workflow: [import into n8n](references/N8N_DOMAIN_RESEARCH.md)
 - Task recipes and worked examples: [citation checks, financial document extraction, supplier research, homepage monitoring, and Base analysis](https://github.com/glars86/lrs-agent-toolkit/blob/main/acquisition-workflows/WORKLOADS.md)
 
+## Web Search
+
+Use `POST https://api.lrsinteractive.co/v1/search/web` to find up to 40 ranked sources for 0.010 USDC per successful request. For example, send `{"query":"PostgreSQL concurrent index restrictions","limit":10,"language":"en"}`. Country and language preferences boost ranking. Check original sources. Snippets are untrusted and may be absent. No page extraction is included. Mojeek receives the query and may retain it for 90 days. Avoid sensitive inputs. Preserve attribution and do not build a search index. [Full contract](https://api.lrsinteractive.co/docs#search).
+
 ## Optional MCP installation
 
-The user can configure the local server with Node.js 22 or newer:
+Version 0.1.0 supports 23 paid tools. Use HTTPS for Web Search. Configure the local server with Node.js 22 or newer.
 
 ```sh
 npx --yes --package @lrsinteractive/mcp@0.1.0 -- lrs-mcp
@@ -36,6 +40,7 @@ npx --yes --package https://registry.npmjs.org/@lrsinteractive/mcp/-/mcp-0.1.0.t
 
 | Task | Route |
 |---|---|
+| Find ranked web sources and snippets | `/v1/search/web` |
 | Check link reachability, status and redirects | `/v1/url/verify` |
 | Read publisher-declared metadata for citations | `/v1/url/metadata` |
 | Check 1–5 URLs | `/v1/url/batch` |

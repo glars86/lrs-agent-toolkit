@@ -18,6 +18,7 @@
     "https://api.lrsinteractive.co/v1/document/text",
     "https://api.lrsinteractive.co/v1/document/tables",
     "https://api.lrsinteractive.co/v1/document/markdown",
+    "https://api.lrsinteractive.co/v1/search/web",
     "https://api.lrsinteractive.co/v1/domain/dns",
     "https://api.lrsinteractive.co/v1/domain/rdap",
     "https://api.lrsinteractive.co/v1/domain/technology",
