@@ -2,7 +2,7 @@
 
 Pay per request for public web research, PDF extraction and Base blockchain intelligence. No LRS subscription or API key required; a compatible x402 v2 payment client and authorized Base USDC spending are needed for paid requests.
 
-[Connect your agent](integrations/README.md) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.glars86%2Flrs-mcp/versions/latest) · [Agent Skill](https://skills.sh/glars86/lrs-agent-toolkit/lrs-interactive)
+[Connect your agent](integrations/README.md) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.glars86%2Flrs-mcp/versions/latest) · [Agent Skill](skills/lrs-interactive/SKILL.md)
 
 Try PDF table discovery locally without a wallet or model key. [Run the Python examples](integrations/README.md#python) with OpenAI Agents SDK or LangChain, or copy a configuration for Cursor, VS Code, Claude Code, Codex or Gemini CLI. Payment requires a separate authorized buyer.
 
@@ -26,6 +26,36 @@ For prepaid access, use [LRS Direct](https://direct.lrsinteractive.co/products) 
 - **Financial research:** Extract rows from a public financial PDF and keep page references for review. Start with the Federal Reserve sample and an unsigned quote. [Financial PDF workflow](skills/lrs-interactive/references/PDF_TABLE_WORKFLOW.md)
 - **Supplier or lead qualification:** Import the n8n workflow to collect DNS, domain registration and homepage evidence. Run a manual sample before scheduling or raising the spending cap. [n8n workflow](N8N_DOMAIN_RESEARCH.md) · [Apify Actor](https://apify.com/lrsinteractive/lrs-domain-research)
 
+## Available Agent Skills
+
+Choose the complete toolkit or a specialized skill for your workload.
+
+| Skill | Capabilities |
+|---|---|
+| [LRS Interactive](skills/lrs-interactive/SKILL.md) | Complete toolkit: all 24 paid APIs |
+| [Web Search](skills/lrs-web-search/SKILL.md) | Ranked web results and source discovery |
+| [PDF Extraction](skills/lrs-pdf-extraction/SKILL.md) | PDF text, tables and Markdown |
+| [Domain Intelligence](skills/lrs-domain-intelligence/SKILL.md) | DNS, RDAP, technology and company research |
+| [Website Monitoring](skills/lrs-website-monitor/SKILL.md) | Homepage change detection |
+| [Web Scraping](skills/lrs-web-scraper/SKILL.md) | Markdown, structured data and links |
+| [SEC Filings](skills/lrs-sec-filings/SKILL.md) | Public company filings by CIK |
+| [Citation Verification](skills/lrs-citation-verification/SKILL.md) | URL verification and publisher metadata |
+| [Base Blockchain Analytics](skills/lrs-blockchain-analytics/SKILL.md) | Token prices, risk, liquidity and wallet research |
+
+List available skills:
+
+    npx skills add glars86/lrs-agent-toolkit --list
+
+Install the complete toolkit:
+
+    npx skills add glars86/lrs-agent-toolkit --skill lrs-interactive
+
+Or install an individual skill:
+
+    npx skills add glars86/lrs-agent-toolkit --skill lrs-web-search
+
+Installing a skill does not authorize payments or wallet access. Paid API requests require explicit spending authorization.
+
 ## Install
 
 Use [task recipes and offline examples](acquisition-workflows/WORKLOADS.md) to verify citations, extract financial tables from public PDFs, qualify suppliers, monitor static homepage changes, or investigate Base token liquidity and holder concentration.
@@ -33,15 +63,15 @@ Use [task recipes and offline examples](acquisition-workflows/WORKLOADS.md) to v
 For a local MCP client on Node.js 22 or newer, use the pinned package:
 
 ```sh
-npx --yes --package @lrsinteractive/mcp@0.1.0 -- lrs-mcp
+npx --yes --package @lrsinteractive/mcp@0.2.0 -- lrs-mcp
 ```
 
-Append `--version` to verify installation without connecting a wallet. MCP 0.1.0 exposes 23 paid tools. Use HTTPS for Web Search. Quotes and tool discovery are free. Paid calls require a compatible x402 buyer and explicit wallet-owner spending authorization.
+Append `--version` to verify installation without connecting a wallet. MCP 0.2.0 exposes all 24 paid tools, including Web Search. Quotes and tool discovery are free. Paid calls require a compatible x402 buyer and explicit wallet-owner spending authorization.
 
 If the package name returns HTTP 404, install the same version directly from npm's public archive:
 
 ```sh
-npx --yes --package https://registry.npmjs.org/@lrsinteractive/mcp/-/mcp-0.1.0.tgz -- lrs-mcp
+npx --yes --package https://registry.npmjs.org/@lrsinteractive/mcp/-/mcp-0.2.0.tgz -- lrs-mcp
 ```
 
 Copy `skills/lrs-interactive` into your agent's supported skills directory using its documented installation procedure. This is a text-only Agent Skills package, not a wallet or payment client. It does not install software or make payments. AgentCash users may also use the platform's documented discovery and payment workflow for this API origin.
