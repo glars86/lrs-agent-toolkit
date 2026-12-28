@@ -26,6 +26,18 @@ For prepaid access, use [LRS Direct](https://direct.lrsinteractive.co/products) 
 - **Financial research:** Extract rows from a public financial PDF and keep page references for review. Start with the Federal Reserve sample and an unsigned quote. [Financial PDF workflow](skills/lrs-interactive/references/PDF_TABLE_WORKFLOW.md)
 - **Supplier or lead qualification:** Import the n8n workflow to collect DNS, domain registration and homepage evidence. Run a manual sample before scheduling or raising the spending cap. [n8n workflow](N8N_DOMAIN_RESEARCH.md) · [Apify Actor](https://apify.com/lrsinteractive/lrs-domain-research)
 
+## Ready-to-run Apify Actors
+
+Prefer a hosted workflow over configuring a wallet or integrating the API? These LRS Interactive Actors are available in the Apify Store and use Apify's own billing.
+
+| Actor | Use case | Try it |
+|---|---|---|
+| [Company Domain Enrichment](https://apify.com/lrsinteractive/lrs-domain-research) | Supplier research, public DNS, RDAP and homepage evidence | [Actor listing](https://apify.com/lrsinteractive/lrs-domain-research) |
+| [Website Technology Detector](https://apify.com/lrsinteractive/lrs-website-technology) | Observe CMS, analytics, marketing and payment technology references | [Example: Next.js website audit](https://apify.com/lrsinteractive/lrs-website-technology/examples/example-website-technology-audit-next-js) |
+| [PDF Extractor](https://apify.com/lrsinteractive/lrs-pdf-extractor) | Extract native text, Markdown or tables from digitally generated PDFs; no OCR | [Example: synthetic PDF](https://apify.com/lrsinteractive/lrs-pdf-extractor/examples/example-extract-text-from-a-sample-pdf) |
+
+Opening a listing does not run an Actor. Review the current input requirements, processing limits, and Apify pricing before starting a run. Website evidence is based on static homepage observations, not proof of active technology use.
+
 ## Available Agent Skills
 
 Choose the complete toolkit or a specialized skill for your workload.
