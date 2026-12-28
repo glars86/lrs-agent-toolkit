@@ -24,7 +24,7 @@ const jobs = [
   ...["report", "dns", "rdap", "company-site", "technology"].map(product => sample("company", { domain, product }, 9000)),
   sample("monitor", { domain, previous: baseline.state }, 3000),
   sample("monitor-availability", { url }, 2000),
-  sample("monitor-extract", { url: changed.state.source_url }, 2000),
+  sample("monitor-extract", { url: changed.state.source_url }, 3000),
   ...["report", "risk", "holders", "liquidity", "price"].map(product => sample("base", { address: token, product }, 10000)),
   sample("base", { address: "0x000000000000000000000000000000000000dead", product: "portfolio" }, 5000),
 ];

@@ -22,10 +22,10 @@ Use `POST https://api.lrsinteractive.co/v1/search/web` to find up to 40 ranked s
 
 ## Optional MCP installation
 
-Version 0.2.0 supports all 24 paid tools, including Web Search. Configure the local server with Node.js 22 or newer.
+Version 0.2.1 supports all 24 paid tools, including Web Search. Configure the local server with Node.js 22 or newer.
 
 ```sh
-npx --yes --package @lrsinteractive/mcp@0.2.0 -- lrs-mcp
+npx --yes --package @lrsinteractive/mcp@0.2.1 -- lrs-mcp
 ```
 
 This opens the stdio server for an MCP client. Append `--version` for an installation check. Tool listing and unsigned quotes are free. The user controls installation, wallet access, and any spending authorization.
@@ -33,7 +33,7 @@ This opens the stdio server for an MCP client. Append `--version` for an install
 If the package name returns HTTP 404, use the same version's official npm archive:
 
 ```sh
-npx --yes --package https://registry.npmjs.org/@lrsinteractive/mcp/-/mcp-0.2.0.tgz -- lrs-mcp
+npx --yes --package https://registry.npmjs.org/@lrsinteractive/mcp/-/mcp-0.2.1.tgz -- lrs-mcp
 ```
 
 ## Pick the smallest useful request

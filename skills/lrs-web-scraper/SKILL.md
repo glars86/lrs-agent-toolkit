@@ -18,10 +18,10 @@ This skill provides optional paid API access. Prefer suitable free or already au
 
 ## Supported endpoints
 
-/v1/web/extract - $0.002
-/v1/web/structured - $0.003
+/v1/web/extract - $0.003
+/v1/web/structured - $0.004
 /v1/web/links - $0.001
-/v1/web/batch - $0.005
+/v1/web/batch - $0.007
 
 Prices are in USDC per request. The live verified quote takes precedence. Consult the live contract for exact input schemas and limits.
 

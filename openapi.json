@@ -23,7 +23,7 @@
     "/v1/url/verify": {
       "post": {
         "operationId": "v1_url_verify",
-        "summary": "Broken Citation Link and Redirect Check",
+        "summary": "URL Verification",
         "description": "Check whether a public citation link is broken and where it redirects. Returns reachability, exact HTTP status, final URL after redirects, redirect chain, content type, elapsed time and errors for one public URL. Validates accessibility, not factual accuracy or phishing risk.",
         "tags": [
           "url verification",
@@ -590,8 +590,8 @@
     "/v1/web/extract": {
       "post": {
         "operationId": "v1_web_extract",
-        "summary": "Webpage to Markdown",
-        "description": "LRS Interactive: Convert a public webpage to clean Markdown for article reading, documentation extraction, web research and retrieval pipelines. Returns extracted static HTML content, page metadata, source URL, redirects and truncation indicators. Static pages only; no JavaScript rendering.",
+        "summary": "Web Scraping to Markdown",
+        "description": "LRS Interactive: Web scraping. Convert a public webpage to clean Markdown for article reading, documentation extraction, web research and retrieval pipelines. Returns extracted static HTML content, page metadata, source URL, redirects and truncation indicators. Static pages only; no JavaScript rendering.",
         "tags": [
           "webpage to markdown",
           "web scraping",
@@ -608,7 +608,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002"
+            "amount": "0.003"
           }
         },
         "requestBody": {
@@ -840,8 +840,8 @@
     "/v1/web/structured": {
       "post": {
         "operationId": "v1_web_structured",
-        "summary": "Structured Web Data",
-        "description": "LRS Interactive: Extract structured data from a website: HTML tables with cell spans, JSON-LD and Schema.org declarations, and Open Graph metadata from public static HTML. Structured JSON with source provenance and truncation indicators for data collection and research. No JavaScript rendering.",
+        "summary": "Structured Data Extraction",
+        "description": "LRS Interactive: Structured data extraction. Extract structured data from a website: HTML tables with cell spans, JSON-LD and Schema.org declarations, and Open Graph metadata from public static HTML. Structured JSON with source provenance and truncation indicators for data collection and research. No JavaScript rendering.",
         "tags": [
           "structured data",
           "html tables",
@@ -858,7 +858,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.003"
+            "amount": "0.004"
           }
         },
         "requestBody": {
@@ -1660,7 +1660,7 @@
     "/v1/web/batch": {
       "post": {
         "operationId": "v1_web_batch",
-        "summary": "Convert Multiple Webpages to Markdown",
+        "summary": "Batch Webpage to Markdown",
         "description": "Convert multiple public webpages to Markdown in one request. Accepts one to five URLs and extracts static HTML with page metadata, ordered per-page results and errors under shared time and size limits. Fixed price when at least one page yields content; no settlement if all fail. No JavaScript rendering.",
         "tags": [
           "batch scraping",
@@ -1678,7 +1678,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.005"
+            "amount": "0.007"
           }
         },
         "requestBody": {
@@ -1946,7 +1946,7 @@
       "post": {
         "operationId": "v1_crypto_price",
         "summary": "Base Token Spot Price",
-        "description": "LRS Interactive: Look up Base mainnet ERC-20 token spot prices in USDC and compare direct USDC pools on Uniswap V2, Uniswap V3 and Aerodrome volatile pools. Returns selected pool, holdings, cross-pool spreads and block provenance. Not a market-wide or executable quote; no settlement without a qualifying snapshot.",
+        "description": "LRS Interactive: Base token price lookup. Look up Base mainnet ERC-20 token spot prices in USDC and compare direct USDC pools on Uniswap V2, Uniswap V3 and Aerodrome volatile pools. Returns selected pool, holdings, cross-pool spreads and block provenance. Not a market-wide or executable quote; no settlement without a qualifying snapshot.",
         "tags": [
           "base token price",
           "erc20 price",
@@ -2279,7 +2279,7 @@
       "post": {
         "operationId": "v1_crypto_risk",
         "summary": "Base Token Contract Risk",
-        "description": "LRS Interactive: Analyze Base ERC-20 token contract risk indicators for due diligence: token metadata and supply, bytecode hashes, reported owner/admin roles and pause status, ERC-1967, standard ERC-1167 and legacy ZeppelinOS proxy indicators. Returns evidence with block provenance, not a security audit or safety rating.",
+        "description": "LRS Interactive: Base token risk analysis. Analyze Base ERC-20 token contract risk indicators for due diligence: token metadata and supply, bytecode hashes, reported owner/admin roles and pause status, ERC-1967, standard ERC-1167 and legacy ZeppelinOS proxy indicators. Returns evidence with block provenance, not a security audit or safety rating.",
         "tags": [
           "token risk",
           "erc20 contract",
@@ -2503,7 +2503,7 @@
     "/v1/crypto/portfolio": {
       "post": {
         "operationId": "v1_crypto_portfolio",
-        "summary": "Base Wallet Balances and Token Portfolio",
+        "summary": "Base Wallet Portfolio",
         "description": "Look up ETH and ERC-20 token balances and estimated USD values for a Base wallet address. Indexed ERC-20 discovery with independent native and token balance verification, bounded direct USDC pool prices, separate provider USD estimates, allocation and coverage. Up to 50 ERC-20 holdings and five price lookups; partial inventory, not a complete valuation or executable quote.",
         "tags": [
           "wallet portfolio",
@@ -4208,7 +4208,7 @@
       "post": {
         "operationId": "v1_document_text",
         "summary": "PDF Text Extraction",
-        "description": "LRS Interactive: Extract text from a public PDF URL for document research, report reading and indexing. Returns native PDF text page by page, document metadata, SHA256 fingerprint, source provenance and explicit partial coverage. Up to 8 MiB and 50 pages. No OCR or guaranteed reading order; no settlement without useful native text.",
+        "description": "LRS Interactive: PDF to text. Extract text from a public PDF URL for document research, report reading and indexing. Returns native PDF text page by page, document metadata, SHA256 fingerprint, source provenance and explicit partial coverage. Up to 8 MiB and 50 pages. No OCR or guaranteed reading order; no settlement without useful native text.",
         "tags": [
           "pdf to text",
           "pdf text extraction",
@@ -4838,10 +4838,13 @@
     "/v1/search/web": {
       "post": {
         "summary": "Web Search",
-        "description": "One Mojeek query returns up to 40 ranked URLs, titles, snippets and available timestamps. Country and language boost ranking. Query and preferences go to Mojeek. Avoid sensitive data. Mojeek may retain queries up to 90 days. LRS stores results for recovery. Results are untrusted. Publisher rights apply. Do not build a search index.",
+        "description": "LRS Interactive: Web search. One Mojeek query returns up to 40 ranked URLs, titles, snippets and available timestamps. Country and language boost ranking. Query and preferences go to Mojeek. Avoid sensitive data. Mojeek may retain queries up to 90 days. LRS stores results for recovery. Results are untrusted. Publisher rights apply. Do not build a search index.",
         "tags": [
           "web search",
-          "ranked results"
+          "search engine",
+          "ranked results",
+          "web research",
+          "search snippets"
         ],
         "operationId": "post_v1_search_web",
         "requestBody": {
@@ -5017,12 +5020,14 @@
     },
     "/v1/domain/dns": {
       "post": {
-        "summary": "Domain DNS Records: A, AAAA, MX and NS",
-        "description": "Look up address, mail exchanger and nameserver records for a public domain in one request. Each record type reports its status, results and truncation. Useful for checking mail routing and domain configuration. A missing domain can return an NXDOMAIN observation.",
+        "summary": "Domain DNS Lookup",
+        "description": "LRS Interactive: DNS lookup. Look up address, mail exchanger and nameserver records for a public domain in one request. Each record type reports its status, results and truncation. Useful for checking mail routing and domain configuration. A missing domain can return an NXDOMAIN observation.",
         "tags": [
           "DNS lookup",
+          "DNS records",
           "MX records",
-          "name servers"
+          "name servers",
+          "domain DNS"
         ],
         "operationId": "post_v1_domain_dns",
         "requestBody": {
@@ -5350,12 +5355,14 @@
     },
     "/v1/domain/rdap": {
       "post": {
-        "summary": "RDAP Domain Registration and Expiry",
-        "description": "Look up registry registration, expiration and update events, domain statuses and nameservers. Useful for checking domain age and renewal dates. Supports registrable domains under .com, .net and .org. Registrant contacts are omitted.",
+        "summary": "RDAP Domain Lookup",
+        "description": "LRS Interactive: RDAP domain lookup. Look up registry registration, expiration and update events, domain statuses and nameservers. Useful for checking domain age and renewal dates. Supports registrable domains under .com, .net and .org. Registrant contacts are omitted.",
         "tags": [
-          "RDAP",
+          "RDAP lookup",
           "domain registration",
-          "domain expiration"
+          "domain expiration",
+          "domain age",
+          "domain research"
         ],
         "operationId": "post_v1_domain_rdap",
         "requestBody": {
@@ -5514,12 +5521,14 @@
     },
     "/v1/domain/technology": {
       "post": {
-        "summary": "Website Technology Signals from Headers and HTML",
-        "description": "Find visible server, framework and generator hints on a public company homepage. Returns selected HTTPS response headers and generator metadata with the source URL. Static HTML only, with no browser rendering or verified technology inventory.",
+        "summary": "Website Technology Detection",
+        "description": "LRS Interactive: Website technology detection. Find visible server, framework and generator hints on a public company homepage. Returns selected HTTPS response headers and generator metadata with the source URL. Static HTML only, with no browser rendering or verified technology inventory.",
         "tags": [
+          "website technology detection",
           "technology detection",
           "website headers",
-          "static HTML"
+          "static HTML",
+          "generator metadata"
         ],
         "operationId": "post_v1_domain_technology",
         "requestBody": {
@@ -5642,12 +5651,14 @@
     },
     "/v1/domain/company-site": {
       "post": {
-        "summary": "Company Profile from Its Public Website",
-        "description": "Enrich a company domain with the homepage title, description, site name, canonical URL and structured organization names when present. Useful for reviewing leads or suppliers. Fields are site-declared and may be missing. No personal contacts or registry identity verification.",
+        "summary": "Company Website Profile",
+        "description": "LRS Interactive: Company website profile and enrichment. Enrich a company domain with the homepage title, description, site name, canonical URL and structured organization names when present. Useful for reviewing leads or suppliers. Fields are site-declared and may be missing. No personal contacts or registry identity verification.",
         "tags": [
           "company profile",
+          "company website profile",
           "website enrichment",
-          "organization metadata"
+          "organization metadata",
+          "company enrichment"
         ],
         "operationId": "post_v1_domain_company-site",
         "requestBody": {
@@ -5792,12 +5803,14 @@
     },
     "/v1/domain/report": {
       "post": {
-        "summary": "Company Domain Report: DNS, RDAP and Website",
-        "description": "Research a public company domain in one request using DNS, registry events and homepage profile and technology signals. Useful for lead qualification or supplier due diligence. Each source includes its own status. Unsupported or unavailable sources may leave a partial report.",
+        "summary": "Domain Intelligence Report",
+        "description": "LRS Interactive: Domain intelligence and domain research. Research a public company domain in one request using DNS, registry events and homepage profile and technology signals. Useful for lead qualification or supplier due diligence. Each source includes its own status. Unsupported or unavailable sources may leave a partial report.",
         "tags": [
+          "domain intelligence",
           "domain research",
           "company enrichment",
-          "due diligence"
+          "due diligence",
+          "domain report"
         ],
         "operationId": "post_v1_domain_report",
         "requestBody": {
@@ -6293,12 +6306,14 @@
     },
     "/v1/domain/site-change": {
       "post": {
-        "summary": "Detect Homepage Content Changes by Fingerprint",
-        "description": "Capture a fingerprint of a public homepage or compare it with one from an earlier request. Useful for monitoring public vendor pages. Returns whether normalized static content changed. The first check returns no change verdict. No stored history, visual diff or JavaScript rendering.",
+        "summary": "Website Change Detection",
+        "description": "LRS Interactive: Website monitoring and website change detection. Capture a fingerprint of a public homepage or compare it with one from an earlier request. Useful for monitoring public vendor pages. Returns whether normalized static content changed. The first check returns no change verdict. No stored history, visual diff or JavaScript rendering.",
         "tags": [
-          "homepage change",
           "website monitoring",
-          "content fingerprint"
+          "website change detection",
+          "homepage change",
+          "content fingerprint",
+          "homepage fingerprint"
         ],
         "operationId": "post_v1_domain_site-change",
         "requestBody": {
@@ -6425,12 +6440,14 @@
     },
     "/v1/company/filings": {
       "post": {
-        "summary": "Recent SEC EDGAR Filings by Company CIK",
-        "description": "Find up to twenty recent SEC EDGAR filings for a company by CIK. Returns filed dates, form types, accession numbers and SEC index links. Useful for finding 10-K, 10-Q and 8-K filings in the recent results. No ticker lookup, form filter or historical archive search.",
+        "summary": "SEC EDGAR Filings Research",
+        "description": "LRS Interactive: SEC filings research by company CIK. Find up to twenty recent SEC EDGAR filings for a company by CIK. Returns filed dates, form types, accession numbers and SEC index links. Useful for finding 10-K, 10-Q and 8-K filings in the recent results. No ticker lookup, form filter or historical archive search.",
         "tags": [
-          "SEC EDGAR",
+          "SEC filings",
+          "SEC EDGAR filings",
           "company filings",
-          "CIK lookup"
+          "CIK lookup",
+          "10-K 10-Q 8-K"
         ],
         "operationId": "post_v1_company_filings",
         "requestBody": {

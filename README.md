@@ -63,15 +63,15 @@ Use [task recipes and offline examples](acquisition-workflows/WORKLOADS.md) to v
 For a local MCP client on Node.js 22 or newer, use the pinned package:
 
 ```sh
-npx --yes --package @lrsinteractive/mcp@0.2.0 -- lrs-mcp
+npx --yes --package @lrsinteractive/mcp@0.2.1 -- lrs-mcp
 ```
 
-Append `--version` to verify installation without connecting a wallet. MCP 0.2.0 exposes all 24 paid tools, including Web Search. Quotes and tool discovery are free. Paid calls require a compatible x402 buyer and explicit wallet-owner spending authorization.
+Append `--version` to verify installation without connecting a wallet. MCP 0.2.1 exposes all 24 paid tools, including Web Search. Quotes and tool discovery are free. Paid calls require a compatible x402 buyer and explicit wallet-owner spending authorization.
 
 If the package name returns HTTP 404, install the same version directly from npm's public archive:
 
 ```sh
-npx --yes --package https://registry.npmjs.org/@lrsinteractive/mcp/-/mcp-0.2.0.tgz -- lrs-mcp
+npx --yes --package https://registry.npmjs.org/@lrsinteractive/mcp/-/mcp-0.2.1.tgz -- lrs-mcp
 ```
 
 Copy `skills/lrs-interactive` into your agent's supported skills directory using its documented installation procedure. This is a text-only Agent Skills package, not a wallet or payment client. It does not install software or make payments. AgentCash users may also use the platform's documented discovery and payment workflow for this API origin.
