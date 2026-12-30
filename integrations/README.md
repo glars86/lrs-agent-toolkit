@@ -8,10 +8,10 @@ This searches the installed catalog. No website, document, model or wallet is ne
 
 Install Node.js 22 or newer with npm. Review the [published package](https://www.npmjs.com/package/@lrsinteractive/mcp)
 and run the command below in a terminal before connecting a desktop client.
-The first run downloads the package. Expect `0.1.0`.
+The first run downloads the package. Expect `0.2.1`.
 
 ```sh
-npx --yes --package @lrsinteractive/mcp@0.1.0 -- lrs-mcp --version
+npx --yes --package @lrsinteractive/mcp@0.2.1 -- lrs-mcp --version
 ```
 
 Merge just the LRS entry into your chosen configuration, keeping existing servers.
@@ -36,7 +36,7 @@ Use a fresh virtual environment with Python 3.12. Run these from this directory.
 Both examples use the local server directly. They make no model calls and need no API keys.
 
 ```sh
-npm install --prefix .runtime --no-save --ignore-scripts --no-audit --no-fund @lrsinteractive/mcp@0.1.0
+npm install --prefix .runtime --no-save --ignore-scripts --no-audit --no-fund @lrsinteractive/mcp@0.2.1
 python -m pip install -r requirements.txt
 python verify.py
 python clients.py openai
@@ -44,7 +44,7 @@ python clients.py langchain
 ```
 
 [clients.py](clients.py) demonstrates the OpenAI Agents SDK and LangChain MCP adapters.
-Each should report 25 tools, including two utilities. [verify.py](verify.py) compares the
+Each should report 26 tools, including two utilities. [verify.py](verify.py) compares the
 installed package with this repository's OpenAPI snapshot, including prices and required
 fields. It also starts the server and checks the free lookup. It never exercises paid routes.
 
